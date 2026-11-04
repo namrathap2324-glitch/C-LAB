@@ -1,25 +1,27 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <math.h>
 int main()
 {
-    float units,bill=0.0,supercharge=0.0,totalbill=0.0;
-    printf("The number of units used is:");
-    scanf("%f",&units);
-    if(units<=100){
-        bill=units*2;
-    }else if(units>100 && units<=200){
-        bill=(100*2)+(units-100)*3;
-    }else if(units>200 && units<=300){
-        bill=(100*2)+(100*3)+(units-100)*5;
-    }else if(units>300){
-        bill=(100*2)+(100*3)+(100*5)+(units-100)*7;
-    }
-    if(bill>2000){
-        supercharge=(bill*0.10);
-        totalbill=(bill+supercharge);
+    float a,b,c,discriminant,root1,root2;
+    printf("Enter coefficients a,b and c:\n");
+    scanf("%f %f %f",&a,&b,&c);
+    discriminant = (b*b)-(4*a*c);
+    if(discriminant>0){
+        printf("\nRoots are real and distinct.\n");
+        root1= (-b+sqrt(discriminant))/(2*a);
+        root2= (-b-sqrt(discriminant))/(2*a);
+        printf("Root1 = %.2f\n",root1);
+        printf("Root2 = %.2f\n",root2);
+    }else if(discriminant==0){
+        printf("\nRoots are real and equal.\n");
+        root1 = -b/(2*a);
+        printf("Root1=Root2=%.2f\n",root1);
     }else{
-    totalbill=bill;
+        printf("\nRoots are imaginary.\n");
+        float realPart = -b/(2*a);
+        float imagPart = sqrt(-discriminant)/(2*a);
+        printf("Root1=%.2f+%.2fi\n",realPart,imagPart);
+        printf("Root2=%.2f-%.2fi\n",realPart,imagPart);
     }
-    printf("The total bill is = %f",totalbill);
     return 0;
 }
