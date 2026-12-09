@@ -1,27 +1,43 @@
 #include <stdio.h>
-#include <math.h>
-int main()
-{
-    float a,b,c,discriminant,root1,root2;
-    printf("Enter coefficients a,b and c:\n");
-    scanf("%f %f %f",&a,&b,&c);
-    discriminant = (b*b)-(4*a*c);
-    if(discriminant>0){
-        printf("\nRoots are real and distinct.\n");
-        root1= (-b+sqrt(discriminant))/(2*a);
-        root2= (-b-sqrt(discriminant))/(2*a);
-        printf("Root1 = %.2f\n",root1);
-        printf("Root2 = %.2f\n",root2);
-    }else if(discriminant==0){
-        printf("\nRoots are real and equal.\n");
-        root1 = -b/(2*a);
-        printf("Root1=Root2=%.2f\n",root1);
-    }else{
-        printf("\nRoots are imaginary.\n");
-        float realPart = -b/(2*a);
-        float imagPart = sqrt(-discriminant)/(2*a);
-        printf("Root1=%.2f+%.2fi\n",realPart,imagPart);
-        printf("Root2=%.2f-%.2fi\n",realPart,imagPart);
+#include <stdlib.h>
+struct book{
+    char title[100];
+    char author[60];
+    int year;
+};
+void inputbooks(struct book library[],int n){
+    for(int i=0;i<n;i++){
+        printf("\n---Enter details for book %d---\n",i+1);
+        printf("Title            :   ");
+        scanf(" %99[^\n]",library[i].title);
+        printf("Author            :   ");
+        scanf(" %59[^\n]",library[i].author);
+        printf("Year of publication  :   ");
+        scanf("%d",library[i].year);
     }
+}
+void displaybooks(const struct book library[],int n){
+    printf("\n======================================================================================================\n");
+    printf("No.\tTItle\t\t\t\tAuthor\t\t\tYear\n");
+    printf("\n======================================================================================================\n");
+    for(int i=0;i<n;i++){
+        printf("%d\t%-30s\t%-22s\t%d\n");
+        i+1;
+        library[i].title;
+        library[i].author;
+        library[i].year;
+    }
+    printf("\n======================================================================================================\n");
+}
+int main(void){
+    int n;
+    printf("Enter the number of books to store:");
+    if(scanf("%d",&n)!=1||n<=0){
+        printf("Invalid number of books.\n");
+        return 1;
+    }
+    struct book library[n];
+    inputbooks(library,n);
+    displaybooks(library,n);
     return 0;
 }
